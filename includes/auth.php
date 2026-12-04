@@ -4,15 +4,31 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 function base_url(string $path = ''): string {
-    $script = str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? '');
-    $segments = array_values(array_filter(explode('/', $script)));
-    // Detect project folder (first segment) when running under /<folder>/...
-    $base = '';
-    if (!empty($segments)) {
-        $base = '/' . $segments[0];
+    static $base = null;
+
+    if ($base === null) {
+        $docRoot = realpath($_SERVER['DOCUMENT_ROOT'] ?? '');
+        $appRoot = realpath(dirname(__DIR__));
+
+        if ($docRoot !== false && $appRoot !== false) {
+            $docRoot = rtrim(str_replace('\\', '/', $docRoot), '/');
+            $appRoot = rtrim(str_replace('\\', '/', $appRoot), '/');
+            // App at domain root  => base ''        (deployed on PHP hosting)
+            // App in a subfolder  => base '/t_sis'  (XAMPP local development)
+            if ($docRoot !== '' && strpos($appRoot . '/', $docRoot . '/') === 0) {
+                $base = rtrim(substr($appRoot, strlen($docRoot)), '/');
+            }
+        }
+
+        if ($base === null) {
+            // Fallback: first URL segment (e.g. /tsis/admin/users.php => /tsis)
+            $segments = array_values(array_filter(explode('/', str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? ''))));
+            $base = !empty($segments) ? '/' . $segments[0] : '';
+        }
     }
+
     $path = ltrim($path, '/');
-    return $path ? $base . '/' . $path : ($base ? $base . '/' : '/');
+    return $path ? $base . '/' . $path : $base . '/';
 }
 
 function is_logged_in(): bool {

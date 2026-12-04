@@ -1,0 +1,25 @@
+# ============================================================
+#  T-SIS  ·  Netlify configuration
+# ============================================================
+# T-SIS is a server-rendered PHP + MySQL application.
+# Netlify is a static host: it cannot execute PHP or connect to MySQL.
+# That is why https://tsisedu.netlify.app/ returned Netlify's
+# "Page not found" page - there is no index.html in this project,
+# only index.php, and Netlify cannot run it.
+#
+# The real application must run on PHP hosting (Hostinger).
+# This Netlify site forwards visitors to that host.
+# Routing rules live in netlify/_redirects - edit the host there.
+# ============================================================
+
+[build]
+  # Only this folder is published. The PHP source stays private in Git.
+  publish = "netlify"
+
+# Sensible security headers for the static entry point.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"

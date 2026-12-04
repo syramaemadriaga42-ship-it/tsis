@@ -1,0 +1,23 @@
+# ============================================================
+#  T-SIS on Netlify
+# ============================================================
+# 1. Deploy the PHP application (this whole project) to PHP hosting,
+#    for example Hostinger, and import database/tsis_db.sql there.
+# 2. Replace YOUR-PHP-HOST.example.com below with that domain.
+#    Keep the /:splat suffix and do not add a trailing slash.
+# 3. Push to GitHub (or redeploy on Netlify) - the rule takes effect.
+# ============================================================
+
+# --- MODE A (default, recommended) ---------------------------
+# Redirects every visitor to the PHP application. The address bar
+# changes to the PHP host, so sessions, cookies, form posts, uploads
+# and every PHP feature work exactly as built and tested on XAMPP.
+/*  https://YOUR-PHP-HOST.example.com/:splat  301!
+
+# --- MODE B: reverse proxy (keeps the netlify.app address) ---
+# Comment out MODE A and uncomment the rule below to serve the app
+# under tsisedu.netlify.app. Netlify may override Set-Cookie on
+# proxied responses, which can break PHP session login - test login
+# immediately after switching. MODE A is the safe default.
+#
+# /*  https://YOUR-PHP-HOST.example.com/:splat  200!

@@ -67,3 +67,23 @@ t_sis/
 ## Notes
 - No online payment, video conferencing, or separate mobile app (out of scope).
 - Printable reports available in Admin > Printable Reports; use browser Print.
+
+## Deployment (Netlify + PHP hosting)
+
+Netlify is a **static** host and cannot execute PHP or connect to MySQL, so the
+application itself must run on PHP hosting (e.g. Hostinger) with a hosted MySQL
+database. The Netlify site only forwards traffic to that host.
+
+1. **PHP host:** upload this project, import `database/tsis_db.sql`, and set the
+   database credentials (environment variables `DB_HOST`, `DB_USER`, `DB_PASS`,
+   `DB_NAME`, or edit the fallbacks in `config/db.php`).
+2. **Netlify:** edit `netlify/_redirects` and replace `YOUR-PHP-HOST.example.com`
+   with the PHP host domain. `netlify.toml` publishes only the `netlify/` folder.
+3. **Deploy:** connect the Netlify site to this GitHub repository (publish
+   directory `netlify`, no build command) or redeploy the site.
+4. **Verify:** open `https://tsisedu.netlify.app/` and confirm it reaches the
+   login page, then log in to confirm sessions work.
+
+`netlify/_redirects` documents a reverse-proxy alternative that keeps the
+`netlify.app` address; it is not the default because proxied responses can lose
+PHP session cookies.

@@ -1,9 +1,11 @@
 <?php
-// Database configuration for T-SIS (XAMPP default)
-define('DB_HOST', 'localhost');
-define('DB_USER', 'root');
-define('DB_PASS', '');
-define('DB_NAME', 'tsis_db');
+// Database configuration for T-SIS.
+// Defaults match a standard XAMPP install. On hosting (e.g. Hostinger) either
+// set these environment variables or edit the fallback values below.
+define('DB_HOST', getenv('DB_HOST') ?: 'localhost');
+define('DB_USER', getenv('DB_USER') ?: 'root');
+define('DB_PASS', getenv('DB_PASS') ?: '');
+define('DB_NAME', getenv('DB_NAME') ?: 'tsis_db');
 
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
